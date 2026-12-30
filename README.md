@@ -1,5 +1,7 @@
 # Small Model vs Big Model
 
+**[Try the demo](https://huggingface.co/spaces/apiraj/job-ad-to-json)** | [Model](https://huggingface.co/apiraj/job-ad-extractor-lora) | [Dataset](https://huggingface.co/datasets/apiraj/job-ads-to-json)
+
 Can a small open model, fine-tuned for one job, match a large one at lower cost?
 
 The job: turn messy job ads in English and French into clean JSON.
