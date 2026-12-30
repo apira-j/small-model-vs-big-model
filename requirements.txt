@@ -1,0 +1,8 @@
+torch
+transformers>=5
+peft>=0.18
+accelerate
+openai
+huggingface_hub
+gradio
+pytest
