@@ -1,0 +1,28 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "settings": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "out": "adapter",
+    "epochs": 2,
+    "batch_size": 4,
+    "accumulate": 4,
+    "lr": 0.0002,
+    "rank": 16,
+    "max_len": 1024,
+    "limit": null,
+    "seed": 42
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.01426119372509129,
+      "val_loss": 0.00021857969695702196
+    },
+    {
+      "epoch": 2,
+      "train_loss": 8.78481777763227e-05,
+      "val_loss": 0.00015346435648098123
+    }
+  ],
+  "minutes": 8.4
+}

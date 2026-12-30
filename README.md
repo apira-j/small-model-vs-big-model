@@ -15,7 +15,25 @@ cherche dev php symfony pour site e-commerce, cdd 8 mois, 2300 net par mois, sur
 ## Results
 
 <!-- RESULTS -->
-Not measured yet. Run the notebook, and `score.py` fills in this table.
+
+Measured on 3 test ads. Prices checked 2026-12-29.
+
+| | untuned | fine-tuned | large |
+|---|---|---|---|
+| Model | `Qwen/Qwen2.5-1.5B-Instruct` | `Qwen/Qwen2.5-1.5B-Instruct` | `openai/gpt-oss-120b` |
+| **F1, all facts** | **71.4%** | **98.0%** | **100.0%** |
+| 95% range | 57.1% to 88.9% | 94.1% to 100.0% | 100.0% to 100.0% |
+| F1, hand-written ads | - | - | - |
+| F1, synthetic ads | 71.4% | 98.0% | 100.0% |
+| Skills F1 | 63.2% | 100.0% | 100.0% |
+| Languages F1 | 88.9% | 100.0% | 100.0% |
+| Salary fully right | 33.3% | 100.0% | 100.0% |
+| Contract right | 66.7% | 66.7% | 100.0% |
+| Whole ad right | 0.0% | 66.7% | 100.0% |
+| Valid JSON | 100.0% | 100.0% | 100.0% |
+| Seconds per ad | 0.49 | 0.51 | 0.36 |
+| Cost per 1,000 ads | $0.057 | $0.059 | $0.228 |
+
 <!-- /RESULTS -->
 
 **F1** combines two things: how many facts the model found, and how many it made up. 100% is perfect.

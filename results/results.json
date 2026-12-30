@@ -1,0 +1,59 @@
+{
+  "untuned": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "ads": 3,
+    "f1": 0.7142857142857143,
+    "f1_range": [
+      0.5714285714285714,
+      0.8888888888888888
+    ],
+    "f1_synthetic": 0.7142857142857143,
+    "f1_handwritten": null,
+    "skills_f1": 0.631578947368421,
+    "languages_f1": 0.8888888888888888,
+    "salary_accuracy": 0.3333333333333333,
+    "contract_accuracy": 0.6666666666666666,
+    "all_fields_right": 0.0,
+    "valid_json": 1.0,
+    "seconds_per_ad": 0.4881391941250044,
+    "cost_per_1000": 0.05694957264791718
+  },
+  "fine-tuned": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "ads": 3,
+    "f1": 0.9795918367346939,
+    "f1_range": [
+      0.9411764705882353,
+      1.0
+    ],
+    "f1_synthetic": 0.9795918367346939,
+    "f1_handwritten": null,
+    "skills_f1": 1.0,
+    "languages_f1": 1.0,
+    "salary_accuracy": 1.0,
+    "contract_accuracy": 0.6666666666666666,
+    "all_fields_right": 0.6666666666666666,
+    "valid_json": 1.0,
+    "seconds_per_ad": 0.509726668374995,
+    "cost_per_1000": 0.059468111310416086
+  },
+  "large": {
+    "model": "openai/gpt-oss-120b",
+    "ads": 3,
+    "f1": 1.0,
+    "f1_range": [
+      1.0,
+      1.0
+    ],
+    "f1_synthetic": 1.0,
+    "f1_handwritten": null,
+    "skills_f1": 1.0,
+    "languages_f1": 1.0,
+    "salary_accuracy": 1.0,
+    "contract_accuracy": 1.0,
+    "all_fields_right": 1.0,
+    "valid_json": 1.0,
+    "seconds_per_ad": 0.35756407366667037,
+    "cost_per_1000": 0.22760333333333335
+  }
+}
