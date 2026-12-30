@@ -16,23 +16,23 @@ cherche dev php symfony pour site e-commerce, cdd 8 mois, 2300 net par mois, sur
 
 <!-- RESULTS -->
 
-Measured on 3 test ads. Prices checked 2026-12-29.
+Measured on 90 test ads. Prices checked 2026-12-29. The large model's run is not finished yet.
 
-| | untuned | fine-tuned | large |
-|---|---|---|---|
-| Model | `Qwen/Qwen2.5-1.5B-Instruct` | `Qwen/Qwen2.5-1.5B-Instruct` | `openai/gpt-oss-120b` |
-| **F1, all facts** | **71.4%** | **98.0%** | **100.0%** |
-| 95% range | 57.1% to 88.9% | 94.1% to 100.0% | 100.0% to 100.0% |
-| F1, hand-written ads | - | - | - |
-| F1, synthetic ads | 71.4% | 98.0% | 100.0% |
-| Skills F1 | 63.2% | 100.0% | 100.0% |
-| Languages F1 | 88.9% | 100.0% | 100.0% |
-| Salary fully right | 33.3% | 100.0% | 100.0% |
-| Contract right | 66.7% | 66.7% | 100.0% |
-| Whole ad right | 0.0% | 66.7% | 100.0% |
-| Valid JSON | 100.0% | 100.0% | 100.0% |
-| Seconds per ad | 0.49 | 0.51 | 0.36 |
-| Cost per 1,000 ads | $0.057 | $0.059 | $0.228 |
+| | untuned | fine-tuned |
+|---|---|---|
+| Model | `Qwen/Qwen2.5-1.5B-Instruct` | `Qwen/Qwen2.5-1.5B-Instruct` |
+| **F1, all facts** | **81.4%** | **94.3%** |
+| 95% range | 78.6% to 84.3% | 92.5% to 95.9% |
+| F1, hand-written ads | 79.5% | 90.5% |
+| F1, synthetic ads | 82.3% | 96.0% |
+| Skills F1 | 88.9% | 94.1% |
+| Languages F1 | 61.8% | 98.8% |
+| Salary fully right | 64.4% | 93.3% |
+| Contract right | 58.9% | 84.4% |
+| Whole ad right | 12.2% | 63.3% |
+| Valid JSON | 100.0% | 100.0% |
+| Seconds per ad | 0.49 | 0.45 |
+| Cost per 1,000 ads | $0.058 | $0.053 |
 
 <!-- /RESULTS -->
 

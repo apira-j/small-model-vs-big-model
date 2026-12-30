@@ -1,59 +1,40 @@
 {
   "untuned": {
     "model": "Qwen/Qwen2.5-1.5B-Instruct",
-    "ads": 3,
-    "f1": 0.7142857142857143,
+    "ads": 90,
+    "f1": 0.8140293637846656,
     "f1_range": [
-      0.5714285714285714,
-      0.8888888888888888
+      0.7862969004893964,
+      0.8426791277258567
     ],
-    "f1_synthetic": 0.7142857142857143,
-    "f1_handwritten": null,
-    "skills_f1": 0.631578947368421,
-    "languages_f1": 0.8888888888888888,
-    "salary_accuracy": 0.3333333333333333,
-    "contract_accuracy": 0.6666666666666666,
-    "all_fields_right": 0.0,
+    "f1_synthetic": 0.8233861144945189,
+    "f1_handwritten": 0.7950617283950617,
+    "skills_f1": 0.8892508143322475,
+    "languages_f1": 0.6178861788617886,
+    "salary_accuracy": 0.6444444444444445,
+    "contract_accuracy": 0.5888888888888889,
+    "all_fields_right": 0.12222222222222222,
     "valid_json": 1.0,
-    "seconds_per_ad": 0.4881391941250044,
-    "cost_per_1000": 0.05694957264791718
+    "seconds_per_ad": 0.4929929661333353,
+    "cost_per_1000": 0.05751584604888912
   },
   "fine-tuned": {
     "model": "Qwen/Qwen2.5-1.5B-Instruct",
-    "ads": 3,
-    "f1": 0.9795918367346939,
+    "ads": 90,
+    "f1": 0.9431387414708112,
     "f1_range": [
-      0.9411764705882353,
-      1.0
+      0.9250965250965251,
+      0.9592621060722522
     ],
-    "f1_synthetic": 0.9795918367346939,
-    "f1_handwritten": null,
-    "skills_f1": 1.0,
-    "languages_f1": 1.0,
-    "salary_accuracy": 1.0,
-    "contract_accuracy": 0.6666666666666666,
-    "all_fields_right": 0.6666666666666666,
+    "f1_synthetic": 0.9604395604395605,
+    "f1_handwritten": 0.9046454767726161,
+    "skills_f1": 0.940625,
+    "languages_f1": 0.9879518072289156,
+    "salary_accuracy": 0.9333333333333333,
+    "contract_accuracy": 0.8444444444444444,
+    "all_fields_right": 0.6333333333333333,
     "valid_json": 1.0,
-    "seconds_per_ad": 0.509726668374995,
-    "cost_per_1000": 0.059468111310416086
-  },
-  "large": {
-    "model": "openai/gpt-oss-120b",
-    "ads": 3,
-    "f1": 1.0,
-    "f1_range": [
-      1.0,
-      1.0
-    ],
-    "f1_synthetic": 1.0,
-    "f1_handwritten": null,
-    "skills_f1": 1.0,
-    "languages_f1": 1.0,
-    "salary_accuracy": 1.0,
-    "contract_accuracy": 1.0,
-    "all_fields_right": 1.0,
-    "valid_json": 1.0,
-    "seconds_per_ad": 0.35756407366667037,
-    "cost_per_1000": 0.22760333333333335
+    "seconds_per_ad": 0.4548204556888916,
+    "cost_per_1000": 0.05306238649703735
   }
 }

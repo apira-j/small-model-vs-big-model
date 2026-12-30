@@ -18,8 +18,10 @@ def load(model_name, adapter=None):
     tokenizer = AutoTokenizer.from_pretrained(model_name, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(
         model_name, dtype=torch.float16 if device == "cuda" else torch.float32)
-    if adapter:  # merge LoRA into the weights: same answers, full speed
-        model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
+    # Merge LoRA into the weights: same answers, full speed. Done on the CPU because
+    # Hugging Face's free demo hardware has no GPU while the app is starting.
+    if adapter:
+        model = PeftModel.from_pretrained(model, adapter, torch_device="cpu").merge_and_unload()
     return tokenizer, model.to(device).eval()
 
 

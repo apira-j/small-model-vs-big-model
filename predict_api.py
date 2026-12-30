@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-from openai import APIConnectionError, OpenAI, RateLimitError
+from openai import APIConnectionError, InternalServerError, OpenAI, RateLimitError
 
 from common import build_messages, load_test_set, parse_output, read_jsonl
 
@@ -35,7 +35,7 @@ def ask(client, model, ad, effort):
                 sys.exit(f"Free limit reached. Progress is saved. Run the same command again in {wait / 60:.0f} minutes.")
             print(f"  limit reached, waiting {wait:.0f}s")
             time.sleep(wait + 1)
-        except APIConnectionError:
+        except (APIConnectionError, InternalServerError):
             time.sleep(5)
     sys.exit("The API kept refusing. Progress is saved, try again later.")
 

@@ -134,19 +134,23 @@ def main():
     if not predictions:
         raise SystemExit("No predictions yet. Run predict.py and predict_api.py first.")
 
-    # Score every model on the same ads, even if the API run is not finished.
-    shared = set(truth).intersection(*({r["id"] for r in rows} for rows in predictions.values()))
-    if not shared:
-        raise SystemExit("The models have no ads in common yet.")
-    if len(shared) < len(truth):
-        print(f"WARNING: only {len(shared)} of {len(truth)} ads were answered by every model. Results are partial.")
-    names = sorted(predictions, key=lambda n: (ORDER.index(n) if n in ORDER else 99, n))
-    kept = {n: [r for r in predictions[n] if r["id"] in shared] for n in names}
+    # Only compare models that answered every test ad. A few ads prove nothing.
+    names = []
+    for name in sorted(predictions, key=lambda n: (ORDER.index(n) if n in ORDER else 99, n)):
+        done = {r["id"] for r in predictions[name]}
+        if done == set(truth):
+            names.append(name)
+        else:
+            print(f"NOT FINISHED: {name} answered {len(done & set(truth))} of {len(truth)} ads, so it is left out.")
+    if not names:
+        raise SystemExit("No model has answered every test ad yet.")
+    kept = {n: predictions[n] for n in names}
     results = {n: score_model(kept[n], truth, prices) for n in names}
 
     Path("results/results.json").write_text(json.dumps(results, indent=2))
     table = make_table(results)
-    update_readme(f"\nMeasured on {len(shared)} test ads. Prices checked {prices['checked']}.\n\n{table}\n")
+    pending = "" if "large" in results else " The large model's run is not finished yet."
+    update_readme(f"\nMeasured on {len(truth)} test ads. Prices checked {prices['checked']}.{pending}\n\n{table}\n")
     if "fine-tuned" in kept:
         write_errors(kept["fine-tuned"], truth, "results/errors.md")
     print(table)

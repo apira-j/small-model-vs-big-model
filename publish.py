@@ -87,7 +87,7 @@ def main():
     if not results_file.exists():
         raise SystemExit("Run score.py first, so the model page shows real results.")
     results = json.loads(results_file.read_text())
-    base = json.loads(Path(a.adapter, "adapter_config.json").read_text())["base_model_name_or_path"]
+    base = json.loads(Path("results/training.json").read_text())["base_model"]
 
     api = HfApi()
     user = api.whoami()["name"]
@@ -99,7 +99,10 @@ def main():
     print(f"Dataset: https://huggingface.co/datasets/{dataset_id}")
 
     api.create_repo(model_id, exist_ok=True)
-    api.upload_folder(repo_id=model_id, folder_path=a.adapter, ignore_patterns="README.md")
+    if Path(a.adapter).exists():
+        api.upload_folder(repo_id=model_id, folder_path=a.adapter, ignore_patterns="README.md")
+    else:
+        print("No adapter folder here: keeping the weights already online, updating the page only.")
     api.upload_file(repo_id=model_id, path_in_repo="README.md", path_or_fileobj=model_card(base, dataset_id, results).encode())
     print(f"Model:   https://huggingface.co/{model_id}")
 
